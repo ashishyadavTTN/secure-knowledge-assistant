@@ -1,0 +1,37 @@
+{
+  "name": "secure-knowledge-assistant",
+  "version": "0.1.0",
+  "description": "Team-scoped knowledge assistant with citations, exposed as an API and an MCP server.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --test \"tests/**/*.test.ts\"",
+    "build": "tsc -p tsconfig.build.json",
+    "start:api": "node --disable-warning=ExperimentalWarning src/api/main.ts",
+    "start:mcp": "node --disable-warning=ExperimentalWarning src/mcp/main.ts",
+    "create-key": "node --disable-warning=ExperimentalWarning scripts/createApiKey.ts",
+    "ask": "node --disable-warning=ExperimentalWarning scripts/ask.ts",
+    "download-models": "node --disable-warning=ExperimentalWarning scripts/downloadModels.ts",
+    "check-llm-keys": "node --disable-warning=ExperimentalWarning scripts/checkLlmKeys.ts",
+    "eval:retrieval": "node --disable-warning=ExperimentalWarning eval/retrievalEval.ts",
+    "eval:answers": "node --disable-warning=ExperimentalWarning eval/answerEval.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@langchain/core": "1.5.3",
+    "@langchain/langgraph": "1.7.7",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "fastify": "5.12.8",
+    "openai": "7.71.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}

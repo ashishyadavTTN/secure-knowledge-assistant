@@ -1,0 +1,39 @@
+# docker compose up --build
+#
+# Copy .env.example to .env and fill in the model settings first. Compose stops with a clear
+# message if one is missing. API keys are created inside the running container, see the README.
+
+x-model-settings: &model-settings
+  SKA_LLM_BASE_URL: ${SKA_LLM_BASE_URL:?set SKA_LLM_BASE_URL in .env}
+  SKA_LLM_MODEL: ${SKA_LLM_MODEL:?set SKA_LLM_MODEL in .env}
+  SKA_LLM_API_KEY: ${SKA_LLM_API_KEY:?set SKA_LLM_API_KEY in .env}
+
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      <<: *model-settings
+    volumes:
+      - ska-db:/app/db
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    restart: unless-stopped
+
+  # The same tools over HTTP, for calling them directly. Claude Desktop uses stdio instead (README).
+  mcp:
+    build: .
+    command: ["node", "--disable-warning=ExperimentalWarning", "src/mcp/main.ts", "--transport", "http", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - ska-db:/app/db
+    restart: unless-stopped
+
+volumes:
+  ska-db:

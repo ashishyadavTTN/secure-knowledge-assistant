@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+data/model_cache/
+data/*.sqlite
+data/*.sqlite-*
+eval/answer_progress.json
